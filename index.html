@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies to Watch - Tan & Kiren</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .movie-list {
+            padding: 30px;
+        }
+
+        .movie-item {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .movie-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .movie-title {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .movie-info {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 5px;
+        }
+
+        .movie-genre {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-top: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Our Movie Watchlist</h1>
+            <p>Tan & Kiren's must-watch movies</p>
+        </header>
+
+        <div class="movie-list">
+            <div class="movie-item">
+                <div class="movie-title">The Shawshank Redemption</div>
+                <div class="movie-info">1994 | Director: Frank Darabont</div>
+                <span class="movie-genre">Drama</span>
+            </div>
+
+            <div class="movie-item">
+                <div class="movie-title">Inception</div>
+                <div class="movie-info">2010 | Director: Christopher Nolan</div>
+                <span class="movie-genre">Sci-Fi</span>
+                <span class="movie-genre">Thriller</span>
+            </div>
+
+            <div class="movie-item">
+                <div class="movie-title">Spirited Away</div>
+                <div class="movie-info">2001 | Director: Hayao Miyazaki</div>
+                <span class="movie-genre">Animation</span>
+                <span class="movie-genre">Fantasy</span>
+            </div>
+
+            <div class="movie-item">
+                <div class="movie-title">Parasite</div>
+                <div class="movie-info">2019 | Director: Bong Joon-ho</div>
+                <span class="movie-genre">Thriller</span>
+                <span class="movie-genre">Drama</span>
+            </div>
+
+            <div class="movie-item">
+                <div class="movie-title">The Grand Budapest Hotel</div>
+                <div class="movie-info">2014 | Director: Wes Anderson</div>
+                <span class="movie-genre">Comedy</span>
+                <span class="movie-genre">Drama</span>
+            </div>
+
+            <div class="movie-item">
+                <div class="movie-title">Interstellar</div>
+                <div class="movie-info">2014 | Director: Christopher Nolan</div>
+                <span class="movie-genre">Sci-Fi</span>
+                <span class="movie-genre">Adventure</span>
+            </div>
+
+            <div class="movie-item">
+                <div class="movie-title">The Dark Knight</div>
+                <div class="movie-info">2008 | Director: Christopher Nolan</div>
+                <span class="movie-genre">Action</span>
+                <span class="movie-genre">Crime</span>
+            </div>
+
+            <div class="movie-item">
+                <div class="movie-title">Pulp Fiction</div>
+                <div class="movie-info">1994 | Director: Quentin Tarantino</div>
+                <span class="movie-genre">Crime</span>
+                <span class="movie-genre">Drama</span>
+            </div>
+        </div>
+
+        <footer>
+            Made with love by Tan & Kiren
+        </footer>
+    </div>
+</body>
+</html>
