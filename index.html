@@ -15,8 +15,8 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             background: #0f172a;
             background-image:
-                radial-gradient(at 40% 20%, rgba(139, 92, 246, 0.3) 0px, transparent 50%),
-                radial-gradient(at 80% 0%, rgba(236, 72, 153, 0.3) 0px, transparent 50%),
+                radial-gradient(at 40% 20%, rgba(6, 182, 212, 0.3) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, rgba(34, 211, 238, 0.3) 0px, transparent 50%),
                 radial-gradient(at 0% 50%, rgba(59, 130, 246, 0.3) 0px, transparent 50%);
             min-height: 100vh;
             padding: 20px;
@@ -35,16 +35,16 @@
         }
 
         header {
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2) 0%, rgba(59, 130, 246, 0.2) 100%);
             border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-            padding: 50px 30px;
+            padding: 50px 30px 30px;
             text-align: center;
         }
 
         header h1 {
             font-size: 2.8em;
             margin-bottom: 12px;
-            background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+            background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -88,7 +88,7 @@
         .movie-item {
             background: rgba(51, 65, 85, 0.5);
             border: 1px solid rgba(148, 163, 184, 0.1);
-            border-left: 4px solid #8b5cf6;
+            border-left: 4px solid #06b6d4;
             padding: 24px;
             margin-bottom: 16px;
             border-radius: 12px;
@@ -98,8 +98,8 @@
         .movie-item:hover {
             transform: translateY(-2px);
             background: rgba(51, 65, 85, 0.7);
-            border-left-color: #ec4899;
-            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.2);
+            border-left-color: #22d3ee;
+            box-shadow: 0 8px 30px rgba(6, 182, 212, 0.3);
         }
 
         .movie-title {
@@ -123,12 +123,12 @@
         }
 
         .movie-genre {
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
-            color: #e9d5ff;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(59, 130, 246, 0.2));
+            color: #a5f3fc;
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.85em;
-            border: 1px solid rgba(139, 92, 246, 0.3);
+            border: 1px solid rgba(6, 182, 212, 0.3);
         }
 
         footer {
@@ -156,10 +156,40 @@
         .stat-value {
             font-size: 2em;
             font-weight: 700;
-            background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+            background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .tab {
+            background: rgba(51, 65, 85, 0.3);
+            color: #94a3b8;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            padding: 12px 32px;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover {
+            background: rgba(51, 65, 85, 0.5);
+            border-color: rgba(6, 182, 212, 0.4);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(59, 130, 246, 0.2));
+            color: #22d3ee;
+            border-color: rgba(6, 182, 212, 0.5);
         }
 
         .stat-label {
@@ -172,12 +202,16 @@
 <body>
     <div class="container">
         <header>
-            <h1>🎬 Our Movie Watchlist</h1>
-            <p>Tan & Kiren's must-watch movies</p>
+            <h1>🎬 Our Watchlist</h1>
+            <p>Tan & Kiren's must-watch content</p>
+            <div class="tabs">
+                <button class="tab active" data-tab="movies">Movies</button>
+                <button class="tab" data-tab="tvshows">TV Shows</button>
+            </div>
         </header>
 
-        <div class="movie-list" id="movieList">
-            <div class="loading">Loading movies</div>
+        <div class="movie-list" id="contentList">
+            <div class="loading">Loading content</div>
         </div>
 
         <footer>
@@ -186,8 +220,12 @@
     </div>
 
     <script>
-        // Mock API endpoint - replace with your actual API later
-        const API_ENDPOINT = '/api/movies';
+        // Mock API endpoints - replace with your actual API later
+        const API_MOVIES_ENDPOINT = '/api/movies';
+        const API_TVSHOWS_ENDPOINT = '/api/tvshows';
+
+        // Current active tab
+        let currentTab = 'movies';
 
         // Mock data - this simulates an API response
         const mockMovies = {
@@ -251,17 +289,77 @@
             ]
         };
 
-        // Simulate API fetch with mock data
-        async function fetchMovies() {
-            // Simulate network delay
-            await new Promise(resolve => setTimeout(resolve, 800));
+        const mockTVShows = {
+            tvshows: [
+                {
+                    id: 1,
+                    title: 'Breaking Bad',
+                    year: 2008,
+                    creator: 'Vince Gilligan',
+                    seasons: 5,
+                    genres: ['Crime', 'Drama', 'Thriller']
+                },
+                {
+                    id: 2,
+                    title: 'The Wire',
+                    year: 2002,
+                    creator: 'David Simon',
+                    seasons: 5,
+                    genres: ['Crime', 'Drama']
+                },
+                {
+                    id: 3,
+                    title: 'Attack on Titan',
+                    year: 2013,
+                    creator: 'Hajime Isayama',
+                    seasons: 4,
+                    genres: ['Action', 'Animation', 'Fantasy']
+                },
+                {
+                    id: 4,
+                    title: 'The Bear',
+                    year: 2022,
+                    creator: 'Christopher Storer',
+                    seasons: 2,
+                    genres: ['Drama', 'Comedy']
+                },
+                {
+                    id: 5,
+                    title: 'Succession',
+                    year: 2018,
+                    creator: 'Jesse Armstrong',
+                    seasons: 4,
+                    genres: ['Drama']
+                },
+                {
+                    id: 6,
+                    title: 'True Detective',
+                    year: 2014,
+                    creator: 'Nic Pizzolatto',
+                    seasons: 4,
+                    genres: ['Crime', 'Mystery', 'Thriller']
+                }
+            ]
+        };
 
-            // To use a real API, uncomment the following and comment out the return statement below:
-            // const response = await fetch(API_ENDPOINT);
+        // Simulate API fetch for movies
+        async function fetchMovies() {
+            await new Promise(resolve => setTimeout(resolve, 600));
+            // To use a real API, uncomment:
+            // const response = await fetch(API_MOVIES_ENDPOINT);
             // if (!response.ok) throw new Error('Failed to fetch movies');
             // return await response.json();
-
             return mockMovies;
+        }
+
+        // Simulate API fetch for TV shows
+        async function fetchTVShows() {
+            await new Promise(resolve => setTimeout(resolve, 600));
+            // To use a real API, uncomment:
+            // const response = await fetch(API_TVSHOWS_ENDPOINT);
+            // if (!response.ok) throw new Error('Failed to fetch TV shows');
+            // return await response.json();
+            return mockTVShows;
         }
 
         // Render a single movie item
@@ -279,19 +377,34 @@
             `;
         }
 
+        // Render a single TV show item
+        function renderTVShow(show) {
+            const genresHTML = show.genres
+                .map(genre => `<span class="movie-genre">${genre}</span>`)
+                .join('');
+
+            return `
+                <div class="movie-item">
+                    <div class="movie-title">${show.title}</div>
+                    <div class="movie-info">${show.year} | Creator: ${show.creator} | ${show.seasons} Season${show.seasons > 1 ? 's' : ''}</div>
+                    <div class="movie-genres">${genresHTML}</div>
+                </div>
+            `;
+        }
+
         // Render stats
-        function renderStats(movies) {
-            const totalMovies = movies.length;
+        function renderStats(items, label) {
+            const totalItems = items.length;
             const uniqueGenres = new Set();
-            movies.forEach(movie => {
-                movie.genres.forEach(genre => uniqueGenres.add(genre));
+            items.forEach(item => {
+                item.genres.forEach(genre => uniqueGenres.add(genre));
             });
 
             return `
                 <div class="stats">
                     <div class="stat-item">
-                        <div class="stat-value">${totalMovies}</div>
-                        <div class="stat-label">Movies</div>
+                        <div class="stat-value">${totalItems}</div>
+                        <div class="stat-label">${label}</div>
                     </div>
                     <div class="stat-item">
                         <div class="stat-value">${uniqueGenres.size}</div>
@@ -301,23 +414,57 @@
             `;
         }
 
-        // Load and display movies
-        async function loadMovies() {
-            const movieList = document.getElementById('movieList');
+        // Load and display content based on current tab
+        async function loadContent() {
+            const contentList = document.getElementById('contentList');
+            contentList.innerHTML = '<div class="loading">Loading content</div>';
 
             try {
-                const data = await fetchMovies();
-                const moviesHTML = data.movies.map(renderMovie).join('');
-                const statsHTML = renderStats(data.movies);
-                movieList.innerHTML = statsHTML + moviesHTML;
+                if (currentTab === 'movies') {
+                    const data = await fetchMovies();
+                    const moviesHTML = data.movies.map(renderMovie).join('');
+                    const statsHTML = renderStats(data.movies, 'Movies');
+                    contentList.innerHTML = statsHTML + moviesHTML;
+                } else if (currentTab === 'tvshows') {
+                    const data = await fetchTVShows();
+                    const showsHTML = data.tvshows.map(renderTVShow).join('');
+                    const statsHTML = renderStats(data.tvshows, 'TV Shows');
+                    contentList.innerHTML = statsHTML + showsHTML;
+                }
             } catch (error) {
-                movieList.innerHTML = `<div class="error">Failed to load movies. Please try again later.</div>`;
-                console.error('Error loading movies:', error);
+                contentList.innerHTML = `<div class="error">Failed to load content. Please try again later.</div>`;
+                console.error('Error loading content:', error);
             }
         }
 
-        // Load movies when page loads
-        document.addEventListener('DOMContentLoaded', loadMovies);
+        // Switch tabs
+        function switchTab(tab) {
+            currentTab = tab;
+
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(tabBtn => {
+                tabBtn.classList.remove('active');
+                if (tabBtn.dataset.tab === tab) {
+                    tabBtn.classList.add('active');
+                }
+            });
+
+            // Load content for the selected tab
+            loadContent();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set up tab click handlers
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    switchTab(tab.dataset.tab);
+                });
+            });
+
+            // Load initial content
+            loadContent();
+        });
     </script>
 </body>
 </html>
