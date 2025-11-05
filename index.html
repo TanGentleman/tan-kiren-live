@@ -12,85 +12,160 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0f172a;
+            background-image:
+                radial-gradient(at 40% 20%, rgba(139, 92, 246, 0.3) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, rgba(236, 72, 153, 0.3) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, rgba(59, 130, 246, 0.3) 0px, transparent 50%);
             min-height: 100vh;
             padding: 20px;
+            color: #e2e8f0;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
             overflow: hidden;
         }
 
         header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px 30px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 50px 30px;
             text-align: center;
         }
 
         header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
+            font-size: 2.8em;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
         }
 
         header p {
-            font-size: 1.1em;
-            opacity: 0.9;
+            font-size: 1.15em;
+            color: #94a3b8;
         }
 
         .movie-list {
-            padding: 30px;
+            padding: 40px 30px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: #94a3b8;
+            font-size: 1.1em;
+        }
+
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        .error {
+            text-align: center;
+            padding: 60px 20px;
+            color: #f87171;
+            font-size: 1.1em;
         }
 
         .movie-item {
-            background: #f8f9fa;
-            border-left: 4px solid #667eea;
-            padding: 20px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            transition: transform 0.2s, box-shadow 0.2s;
+            background: rgba(51, 65, 85, 0.5);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-left: 4px solid #8b5cf6;
+            padding: 24px;
+            margin-bottom: 16px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
         }
 
         .movie-item:hover {
-            transform: translateX(5px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+            background: rgba(51, 65, 85, 0.7);
+            border-left-color: #ec4899;
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.2);
         }
 
         .movie-title {
-            font-size: 1.4em;
-            color: #333;
-            margin-bottom: 8px;
+            font-size: 1.5em;
+            color: #f1f5f9;
+            margin-bottom: 10px;
             font-weight: 600;
         }
 
         .movie-info {
-            color: #666;
+            color: #94a3b8;
             font-size: 0.95em;
-            margin-bottom: 5px;
+            margin-bottom: 12px;
+        }
+
+        .movie-genres {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
         }
 
         .movie-genre {
-            display: inline-block;
-            background: #667eea;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
+            color: #e9d5ff;
+            padding: 6px 14px;
+            border-radius: 20px;
             font-size: 0.85em;
-            margin-right: 8px;
-            margin-top: 8px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
         }
 
         footer {
             text-align: center;
-            padding: 20px;
-            color: #666;
+            padding: 30px;
+            color: #64748b;
             font-size: 0.9em;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(51, 65, 85, 0.3);
+            border-radius: 12px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #94a3b8;
+            margin-top: 5px;
         }
     </style>
 </head>
@@ -101,66 +176,148 @@
             <p>Tan & Kiren's must-watch movies</p>
         </header>
 
-        <div class="movie-list">
-            <div class="movie-item">
-                <div class="movie-title">The Shawshank Redemption</div>
-                <div class="movie-info">1994 | Director: Frank Darabont</div>
-                <span class="movie-genre">Drama</span>
-            </div>
-
-            <div class="movie-item">
-                <div class="movie-title">Inception</div>
-                <div class="movie-info">2010 | Director: Christopher Nolan</div>
-                <span class="movie-genre">Sci-Fi</span>
-                <span class="movie-genre">Thriller</span>
-            </div>
-
-            <div class="movie-item">
-                <div class="movie-title">Spirited Away</div>
-                <div class="movie-info">2001 | Director: Hayao Miyazaki</div>
-                <span class="movie-genre">Animation</span>
-                <span class="movie-genre">Fantasy</span>
-            </div>
-
-            <div class="movie-item">
-                <div class="movie-title">Parasite</div>
-                <div class="movie-info">2019 | Director: Bong Joon-ho</div>
-                <span class="movie-genre">Thriller</span>
-                <span class="movie-genre">Drama</span>
-            </div>
-
-            <div class="movie-item">
-                <div class="movie-title">The Grand Budapest Hotel</div>
-                <div class="movie-info">2014 | Director: Wes Anderson</div>
-                <span class="movie-genre">Comedy</span>
-                <span class="movie-genre">Drama</span>
-            </div>
-
-            <div class="movie-item">
-                <div class="movie-title">Interstellar</div>
-                <div class="movie-info">2014 | Director: Christopher Nolan</div>
-                <span class="movie-genre">Sci-Fi</span>
-                <span class="movie-genre">Adventure</span>
-            </div>
-
-            <div class="movie-item">
-                <div class="movie-title">The Dark Knight</div>
-                <div class="movie-info">2008 | Director: Christopher Nolan</div>
-                <span class="movie-genre">Action</span>
-                <span class="movie-genre">Crime</span>
-            </div>
-
-            <div class="movie-item">
-                <div class="movie-title">Pulp Fiction</div>
-                <div class="movie-info">1994 | Director: Quentin Tarantino</div>
-                <span class="movie-genre">Crime</span>
-                <span class="movie-genre">Drama</span>
-            </div>
+        <div class="movie-list" id="movieList">
+            <div class="loading">Loading movies</div>
         </div>
 
         <footer>
             Made with love by Tan & Kiren
         </footer>
     </div>
+
+    <script>
+        // Mock API endpoint - replace with your actual API later
+        const API_ENDPOINT = '/api/movies';
+
+        // Mock data - this simulates an API response
+        const mockMovies = {
+            movies: [
+                {
+                    id: 1,
+                    title: 'The Shawshank Redemption',
+                    year: 1994,
+                    director: 'Frank Darabont',
+                    genres: ['Drama']
+                },
+                {
+                    id: 2,
+                    title: 'Inception',
+                    year: 2010,
+                    director: 'Christopher Nolan',
+                    genres: ['Sci-Fi', 'Thriller']
+                },
+                {
+                    id: 3,
+                    title: 'Spirited Away',
+                    year: 2001,
+                    director: 'Hayao Miyazaki',
+                    genres: ['Animation', 'Fantasy']
+                },
+                {
+                    id: 4,
+                    title: 'Parasite',
+                    year: 2019,
+                    director: 'Bong Joon-ho',
+                    genres: ['Thriller', 'Drama']
+                },
+                {
+                    id: 5,
+                    title: 'The Grand Budapest Hotel',
+                    year: 2014,
+                    director: 'Wes Anderson',
+                    genres: ['Comedy', 'Drama']
+                },
+                {
+                    id: 6,
+                    title: 'Interstellar',
+                    year: 2014,
+                    director: 'Christopher Nolan',
+                    genres: ['Sci-Fi', 'Adventure']
+                },
+                {
+                    id: 7,
+                    title: 'The Dark Knight',
+                    year: 2008,
+                    director: 'Christopher Nolan',
+                    genres: ['Action', 'Crime']
+                },
+                {
+                    id: 8,
+                    title: 'Pulp Fiction',
+                    year: 1994,
+                    director: 'Quentin Tarantino',
+                    genres: ['Crime', 'Drama']
+                }
+            ]
+        };
+
+        // Simulate API fetch with mock data
+        async function fetchMovies() {
+            // Simulate network delay
+            await new Promise(resolve => setTimeout(resolve, 800));
+
+            // To use a real API, uncomment the following and comment out the return statement below:
+            // const response = await fetch(API_ENDPOINT);
+            // if (!response.ok) throw new Error('Failed to fetch movies');
+            // return await response.json();
+
+            return mockMovies;
+        }
+
+        // Render a single movie item
+        function renderMovie(movie) {
+            const genresHTML = movie.genres
+                .map(genre => `<span class="movie-genre">${genre}</span>`)
+                .join('');
+
+            return `
+                <div class="movie-item">
+                    <div class="movie-title">${movie.title}</div>
+                    <div class="movie-info">${movie.year} | Director: ${movie.director}</div>
+                    <div class="movie-genres">${genresHTML}</div>
+                </div>
+            `;
+        }
+
+        // Render stats
+        function renderStats(movies) {
+            const totalMovies = movies.length;
+            const uniqueGenres = new Set();
+            movies.forEach(movie => {
+                movie.genres.forEach(genre => uniqueGenres.add(genre));
+            });
+
+            return `
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value">${totalMovies}</div>
+                        <div class="stat-label">Movies</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${uniqueGenres.size}</div>
+                        <div class="stat-label">Genres</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load and display movies
+        async function loadMovies() {
+            const movieList = document.getElementById('movieList');
+
+            try {
+                const data = await fetchMovies();
+                const moviesHTML = data.movies.map(renderMovie).join('');
+                const statsHTML = renderStats(data.movies);
+                movieList.innerHTML = statsHTML + moviesHTML;
+            } catch (error) {
+                movieList.innerHTML = `<div class="error">Failed to load movies. Please try again later.</div>`;
+                console.error('Error loading movies:', error);
+            }
+        }
+
+        // Load movies when page loads
+        document.addEventListener('DOMContentLoaded', loadMovies);
+    </script>
 </body>
 </html>
